@@ -22,7 +22,7 @@ class VectorStore:
         self.text_chunks.extend(chunks)
 
 
-    def search(self, query_embedding, top_k = 3):
+    def search(self, query_embedding, top_k = 2):
         distances, indices = self.index.search(query_embedding, top_k)
         results = [self.text_chunks[i] for i in indices[0]]
 

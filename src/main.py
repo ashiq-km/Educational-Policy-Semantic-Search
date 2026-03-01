@@ -3,9 +3,11 @@ from chunker import chunk_text
 from embedder import Embedder
 from vector_store import VectorStore
 from search import semantic_search
+from llm import GroqLLM
 
 
 
+llm = GroqLLM()
 
 def main():
 
@@ -51,11 +53,22 @@ def main():
 
         results = semantic_search(query, embedder, vector_store)
 
-        print("\nTop Results: \n")
+        context = "\n\n".join(results)
 
-        for i, j in enumerate(results, start = 1):
-            print(f"{i}. {j}")
-            print("*"*100)
+        answer = llm.generate(query,context)
+
+
+        print("\nAnswer:\n")
+        print(answer)
+        print("-"*100)
+        # print("\nTop Results: \n")
+
+        # for i, j in enumerate(results, start = 1):
+        #     print(f"{i}. {j}")
+        #     print("*"*100)
+
+
+
 
 if __name__ == "__main__":
     main()
